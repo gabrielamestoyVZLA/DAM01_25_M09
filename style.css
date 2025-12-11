@@ -1,0 +1,181 @@
+:root {
+    --bg-dark: #1e1e1e;       /* Fondo estilo VS Code */
+    --card-bg: #252526;       /* Fondo tarjeta */
+    --js-yellow: #f7df1e;     /* Amarillo JS */
+    --text-main: #d4d4d4;     /* Texto gris claro */
+    --text-accent: #9cdcfe;   /* Azul claro código */
+    --border-glow: rgba(247, 223, 30, 0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Poppins', sans-serif; /* Texto normal */
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Tipografía monoespaciada para cosas de código */
+h1, h3, .tag, code, .card-number, .js-logo {
+    font-family: 'Fira Code', monospace;
+}
+
+/* --- Encabezado --- */
+header {
+    text-align: center;
+    padding: 3rem 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.js-logo {
+    display: inline-block;
+    background-color: var(--js-yellow);
+    color: #000;
+    padding: 5px 10px;
+    font-weight: bold;
+    font-size: 1.5rem;
+    border-radius: 4px;
+    transform: rotate(-5deg);
+    margin-bottom: 10px;
+    box-shadow: 0 0 15px var(--js-yellow);
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: var(--white);
+    margin: 10px 0;
+}
+
+.subtitle { color: #888; font-size: 1rem; letter-spacing: 1px; }
+
+/* --- Layout Grid --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 50px 20px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+/* --- Tarjeta Estilo Editor --- */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid #333;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--js-yellow);
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+}
+
+/* Número decorativo de fondo */
+.card-number {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 5rem;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.03);
+    z-index: 0;
+}
+
+/* Decoración { } en la esquina */
+.card-decoration {
+    position: absolute;
+    bottom: -10px;
+    right: 10px;
+    font-size: 3rem;
+    color: rgba(247, 223, 30, 0.05);
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.card-content {
+    padding: 1.5rem;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.tags-container { margin-bottom: 1rem; }
+
+.tag {
+    font-size: 0.75rem;
+    background-color: rgba(156, 220, 254, 0.1); /* Azul sutil */
+    color: var(--text-accent);
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-right: 5px;
+    border: 1px solid rgba(156, 220, 254, 0.2);
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+    color: #fff;
+}
+
+.card p {
+    font-size: 0.9rem;
+    color: #999;
+    margin-bottom: 1.5rem;
+    flex-grow: 1; /* Empuja el botón al fondo */
+    line-height: 1.6;
+}
+
+/* --- Botón --- */
+.btn-code {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    border: 1px solid var(--js-yellow);
+    color: var(--js-yellow);
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.btn-code:hover {
+    background: var(--js-yellow);
+    color: #000;
+    font-weight: bold;
+}
+
+/* --- Fondo decorativo abstracto --- */
+.bg-decoration {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: radial-gradient(#333 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.1;
+    z-index: -1;
+    pointer-events: none;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid #333;
+    margin-top: auto;
+    color: #555;
+}
